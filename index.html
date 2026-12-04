@@ -75,61 +75,38 @@
         // C'est ici que vous configurez vos phrases et vos boutons
         const etapes = {
             "debut": {
-                texte: "Vous êtes devant trois portes mystérieuses. Laquelle choisissez-vous ?",
+                texte: "Bonjour madame/monsieur, je me présente, je m'appel ... actuellement au lycée professionel Ampère à Josselin en ..., exuser moi de vous d'érangez mais je suis à la recherche un stage dans votre entreprise du ... au ...
                 choix: [
-                    { label: "La porte rouge", vers: "rouge" },
-                    { label: "La porte bleue", vers: "bleue" },
-                    { label: "La porte verte", vers: "verte" }
+                    { label: "Je ne prent pas de stagière", vers: "non" },
+                    { label: "J'ai déjà un stagière pour cette période", vers: "déjà" },
+                    { label: "envoyer moi un mail", vers: "mail" },
+                    { label: "Rappelez plus tard, je suis occupé", vers: "rappel" },
                 ]
             },
-            "rouge": {
-                texte: "Vous entrez dans une salle remplie d'or ! Que faites-vous ?",
+            "non": {
+                texte: "D'accord pas de soucis, quand vous pouvez prendre des stagières ?",
                 choix: [
-                    { label: "Prendre une pièce", vers: "fin_riche" },
-                    { label: "Ne rien toucher", vers: "fin_sage" },
-                    { label: "Revenir en arrière", vers: "debut" }
+                    { label: "Là, je ne c'est pas car je n'est pas d'assurance", vers: "aurevoir" },
+                    { label: "Je suis un seul dans un petit local, tu rique de me géné.", vers: "aurevoir" },
+                    { label: "Là, pas pour l'instant je ne c'est pas quand je peut prendre des stagière", vers: "merecommander" }
                 ]
             },
-            "bleue": {
-                texte: "Il fait tout noir et vous entendez un bruit étrange...",
+            "déjà": {
+                texte: "attender, j'ai une 2nd période de stage, elle est du ... au ...",
                 choix: [
-                    { label: "Allumer une torche", vers: "fin_torche" },
-                    { label: "Crier 'Qui est là ?'", vers: "fin_cri" },
-                    { label: "Revenir en arrière", vers: "debut" }
+                    { label: "J'ai aussi des stagières sur cette périodes", vers: "stage" },
+                    { label: "Si jamais vous avez une place de libre, n'hésiter pas à me rappeler", vers: "me_recommander" },
+                    { label: "envoyer moi un mail", vers: "mail" },
                 ]
             },
-            "verte": {
-                texte: "Vous arrivez dans un magnifique jardin secret.",
+            "mail": {
+                texte: "D'accord, quelle est l'adresse mail ?.",
                 choix: [
-                    { label: "Manger une pomme", vers: "fin_pomme" },
-                    { label: "Se reposer", vers: "fin_repos" },
-                    { label: "Revenir en arrière", vers: "debut" }
+                    { label: "l'adresse mail c'est ...@gmail.com", vers: "savoir_dates" },
+                    
                 ]
             },
-            // Exemples de fins (avec un seul bouton pour recommencer)
-            "fin_riche": {
-                texte: "Vous êtes riche ! Fin de l'aventure.",
-                choix: [{ label: "Recommencer", vers: "debut" }]
-            },
-            "fin_sage": {
-                texte: "Votre sagesse vous honore. Fin de l'aventure.",
-                choix: [{ label: "Recommencer", vers: "debut" }]
-            },
-            "fin_torche": {
-                texte: "C'était juste un petit chat noir. Fin de l'aventure.",
-                choix: [{ label: "Recommencer", vers: "debut" }]
-            },
-            "fin_cri": {
-                texte: "Personne ne répond, mais l'écho est impressionnant. Fin.",
-                choix: [{ label: "Recommencer", vers: "debut" }]
-            },
-            "fin_pomme": {
-                texte: "La pomme est délicieuse ! Fin de l'aventure.",
-                choix: [{ label: "Recommencer", vers: "debut" }]
-            },
-            "fin_repos": {
-                texte: "Vous faites une sieste bien méritée. Fin.",
-                choix: [{ label: "Recommencer", vers: "debut" }]
+          
             }
         };
 
