@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quand tu as un appel avec un employeur</title>
+    <title>Histoire Interactive</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -75,41 +75,57 @@
         // C'est ici que vous configurez vos phrases et vos boutons
         const etapes = {
             "debut": {
-                texte: "Bonjour madame/monsieur, je me présente, je m'appel ... actuellement au lycée professionel Ampère à Josselin en ..., exuser moi de vous d'érangez mais je suis à la recherche un stage dans votre entreprise du ... au ...
+                texte: "Bonjour madame,monsieur, je m'appelle ..., je suis en ... au lycée Ampère à Josselin, exuser moi de vous déranger mais je recherche un stage en entreprise du ... au ...",
                 choix: [
-                    { label: "Je ne prent pas de stagière", vers: "non" },
-                    { label: "J'ai déjà un stagière pour cette période", vers: "déjà" },
+                    { label: "je ne prend pas de stagiaire", vers: "pas_stagiaires" },
+                    { label: "J'ai déjà un stagière durant cette période", vers: "stage" },
                     { label: "envoyer moi un mail", vers: "mail" },
-                    { label: "Rappelez plus tard, je suis occupé", vers: "rappel" },
+                    { label: "rappelez plus tard, je suis occupé", vers: "rappel" }
+                ]
+            },
+            "pas_stagiairs": {
+                texte: "Je comprends, peut-être avez-vous eu une mauvaise experience",
+                choix: [
+                    { label: "oui", vers: "oui" },
+                    { label: "non", vers: "non" }
+                ]
+            },
+            "stage": {
+                texte: "Pas de soucis, je comprends, auriez vous une place pour mon autre stage du ... au ...",
+                choix: [
+                    { label: "OK, envoie moi un mail/lettre de motivation/", vers: "mail" },
+                    { label: "pas de place non plus", vers: "aurevoir" },
                 ]
             },
             "non": {
-                texte: "D'accord pas de soucis, quand vous pouvez prendre des stagières ?",
+                texte: "Pas de soucis, je vous remercie pour votre question. Je vous shouaite une bonne journée et au revoir.",
+                choix: []
+             },
+            "oui": {
+                texte: "J'en suis désoler, je vous propose de vous déposer mon CV directement, vous pourrez juger par vous même de mon sérieux et de ma motivation.",
                 choix: [
-                    { label: "Là, je ne c'est pas car je n'est pas d'assurance", vers: "aurevoir" },
-                    { label: "Je suis un seul dans un petit local, tu rique de me géné.", vers: "aurevoir" },
-                    { label: "Là, pas pour l'instant je ne c'est pas quand je peut prendre des stagière", vers: "merecommander" }
+                    [{ label: "OK, passe à l'entreprise", vers: "passer" }],
                 ]
-            },
-            "déjà": {
-                texte: "attender, j'ai une 2nd période de stage, elle est du ... au ...",
+             },
+            "passer": {
+                texte: "Je vous en remercie, preferez vous le matin ou en fin de journée ?",
                 choix: [
-                    { label: "J'ai aussi des stagières sur cette périodes", vers: "stage" },
-                    { label: "Si jamais vous avez une place de libre, n'hésiter pas à me rappeler", vers: "me_recommander" },
-                    { label: "envoyer moi un mail", vers: "mail" },
+                    { label: "le matin", vers: "dates" },
+                    { label: "fin de journée", vers: "dates" }
                 ]
-            },
-            "mail": {
-                texte: "D'accord, quelle est l'adresse mail ?.",
-                choix: [
-                    { label: "l'adresse mail c'est ...@gmail.com", vers: "savoir_dates" },
-                    
+             },
+           "dates": {
+               texte: "Super, je vous remerci. Préférez vous jeudi ou vendredi",
+               choix: [
+                   { label: "Jeudi", vers "aurevoirs" },
+                   { label: "vendredi", vers "aurevoirbien"}
                 ]
-            },
-          
-            }
-        };
-
+             },  
+           "aurevoirbien": {
+               texte: "Merci beaucoup votre écoute. A bientôt",
+               choix: []
+           }
+                       
         // Fonction qui met à jour l'écran
         function afficherEtape(idEtape) {
             const etapeActuelle = etapes[idEtape];
